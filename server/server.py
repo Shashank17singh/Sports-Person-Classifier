@@ -1,4 +1,3 @@
-import logging
 import os
 import sys
 from typing import Any
@@ -36,20 +35,8 @@ def classify_image() -> Any:
     Returns:
         Flask Response: A JSON object containing the classification array.
     """
-    _image_data = request.form["image_data"]
-    
-    import cv2
-    try:
-        cv2_info = {
-            'version': getattr(cv2, '__version__', 'unknown'),
-            'file': getattr(cv2, '__file__', 'unknown'),
-            'dir': dir(cv2)
-        }
-    except Exception as e:
-        logging.getLogger(__name__).debug("Server operation failed", exc_info=True)
-        cv2_info = {'error': str(e)}
-    response = jsonify({'cv2_info': cv2_info})
-
+    image_data = request.form["image_data"]
+    response = jsonify(util.classify_image(image_data))
     response.headers.add("Access-Control-Allow-Origin", "*")
     return response
 if __name__ == "__main__":
