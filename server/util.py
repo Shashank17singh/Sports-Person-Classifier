@@ -13,6 +13,8 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 __class_name_to_number = {}
 __class_number_to_name = {}
 __model = None
+
+
 def classify_image(
     image_base64_data: str, file_path: str | None = None
 ) -> list[dict[str, Any]]:
@@ -49,6 +51,8 @@ def classify_image(
             }
         )
     return result
+
+
 def class_number_to_name(class_num: int) -> str:
     """
     Converts a model prediction integer back to the human-readable class name.
@@ -58,6 +62,8 @@ def class_number_to_name(class_num: int) -> str:
         str: The name of the sports celebrity.
     """
     return __class_number_to_name[class_num]
+
+
 def load_saved_artifacts() -> None:
     """
     Loads the serialized SVM model and class dictionary from disk into memory.
@@ -75,6 +81,8 @@ def load_saved_artifacts() -> None:
         with open(model_path, "rb") as f:
             __model = joblib.load(f)
     print("loading saved artifacts...done")
+
+
 def get_cv2_image_from_base64_string(b64str: str) -> np.ndarray:
     """
     Decodes a base64 string into a numpy array (cv2 image).
@@ -91,6 +99,8 @@ def get_cv2_image_from_base64_string(b64str: str) -> np.ndarray:
         logging.getLogger(__name__).debug("Util operation failed", exc_info=True)
         print("Error decoding base64 string:", e)
         return None
+
+
 def get_cropped_image_if_2_eyes(
     image_path: str | None, image_base64_data: str
 ) -> list[np.ndarray]:
@@ -112,7 +122,7 @@ def get_cropped_image_if_2_eyes(
         os.path.join(BASE, "opencv", "haarcascades", "haarcascade_eye.xml")
     )
     if face_cascade.empty() or eye_cascade.empty():
-        print('Haar cascades missing!')
+        print("Haar cascades missing!")
         return []
     if image_path:
         img = cv2.imread(image_path)
@@ -130,5 +140,7 @@ def get_cropped_image_if_2_eyes(
         if len(eyes) >= 2:
             cropped_faces.append(roi_color)
     return cropped_faces
+
+
 if __name__ == "__main__":
     load_saved_artifacts()
