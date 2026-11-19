@@ -5,7 +5,12 @@
     <meta name="color-scheme" content="dark" />
     <meta name="darkreader-lock" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sports Person Classifier</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <meta name="description" content="AI-powered sports celebrity face recognition using OpenCV facial feature extraction and Scikit-learn SVM/Random Forest models." />
+    <meta property="og:title" content="Sports Person Classifier | AI Celebrity Face Recognition" />
+    <meta property="og:description" content="Classify sports celebrities including Messi, Sharapova, Federer, Serena Williams, and Virat Kohli." />
+    <meta property="og:type" content="website" />
+    <title>Sports Person Classifier | AI Celebrity Face Recognition</title>
     <link
       rel="stylesheet"
       href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"
@@ -16,12 +21,12 @@
 
   <body>
     <nav class="navbar justify-content-center">
-      <a class="navbar-brand" href="#">Sports Person Classifier</a>
+      <a class="navbar-brand" href="/">Sports Person Classifier</a>
     </nav>
 
     <div class="container">
-      <div class="row">
-        <div class="col card-wrapper" data-player="lionel_messi">
+      <div class="row justify-content-center">
+        <div class="col-6 col-sm-4 col-md card-wrapper" data-player="lionel_messi">
           <div class="card border-0">
             <div
               class="position-relative rounded-circle overflow-hidden mx-auto custom-circle-image"
@@ -37,7 +42,7 @@
             </div>
           </div>
         </div>
-        <div class="col card-wrapper" data-player="maria_sharapova">
+        <div class="col-6 col-sm-4 col-md card-wrapper" data-player="maria_sharapova">
           <div class="card border-0">
             <div
               class="position-relative rounded-circle overflow-hidden mx-auto custom-circle-image"
@@ -53,7 +58,7 @@
             </div>
           </div>
         </div>
-        <div class="col card-wrapper" data-player="roger_federer">
+        <div class="col-6 col-sm-4 col-md card-wrapper" data-player="roger_federer">
           <div class="card border-0">
             <div
               class="position-relative rounded-circle overflow-hidden mx-auto custom-circle-image"
@@ -69,7 +74,7 @@
             </div>
           </div>
         </div>
-        <div class="col card-wrapper" data-player="serena_williams">
+        <div class="col-6 col-sm-4 col-md card-wrapper" data-player="serena_williams">
           <div class="card border-0">
             <div
               class="position-relative rounded-circle overflow-hidden mx-auto custom-circle-image"
@@ -85,7 +90,7 @@
             </div>
           </div>
         </div>
-        <div class="col card-wrapper" data-player="virat_kohli">
+        <div class="col-6 col-sm-4 col-md card-wrapper" data-player="virat_kohli">
           <div class="card border-0">
             <div
               class="position-relative rounded-circle overflow-hidden mx-auto custom-circle-image"
@@ -118,18 +123,26 @@
             </div>
           </div>
           <div class="row mt-3">
-            <div class="col-3 mx-auto">
-              <button id="submitBtn" type="button" class="btn btn-success">
+            <div class="col-12 text-center">
+              <button id="submitBtn" type="button" class="btn btn-success mr-2">
                 Classify
+              </button>
+              <button id="clearBtn" type="button" class="btn btn-outline-secondary">
+                Clear
               </button>
             </div>
           </div>
         </div>
 
-        <div class="col-sm-8 error" id="error">
-          <p>
-            Could not classify this image. The model needs one clear face with both eyes visible.
-          </p>
+        <div class="col-sm-8" id="statusHolder">
+          <div class="alert alert-success" id="successMsg" style="display: none; background: #162a1e; border-color: #2a5a3a; color: #86efac;">
+            Face detected and classified successfully!
+          </div>
+          <div class="error" id="error" style="display: none;">
+            <p>
+              Could not classify this image. The model needs one clear face with both eyes visible.
+            </p>
+          </div>
         </div>
 
         <div class="col-sm-4" id="resultHolder"></div>
@@ -164,9 +177,19 @@
         </div>
       </div>
     </div>
+
+    <footer class="footer mt-5 py-4" style="border-top: 1px solid var(--line); background: var(--surface);">
+      <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center">
+        <p class="mb-0 text-muted" style="font-size: 14px;">© 2026 Sports Person Classifier. Built by Shashank Singh.</p>
+        <div class="footer-links mt-2 mt-sm-0" style="font-size: 14px;">
+          <a href="https://github.com/Shashank17singh/Sports-Person-Classifier" target="_blank" rel="noopener noreferrer" class="text-muted mr-3">GitHub</a>
+          <a href="https://shashank17singh.github.io" target="_blank" rel="noopener noreferrer" class="text-muted mr-3">Portfolio</a>
+          <a href="mailto:shashanksingh1709@gmail.com" class="text-muted mr-3">Email</a>
+          <a href="tel:+917905851722" class="text-muted">+91 79058 51722</a>
+        </div>
+      </div>
+    </footer>
   </body>
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
   <script src="/assets/dropzone.min.js"></script>
   <script src="/assets/app.js"></script>
 </html>

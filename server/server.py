@@ -35,6 +35,17 @@ def classify_image() -> Any:
     return response
 
 
+@app.route("/favicon.ico")
+def favicon() -> Any:
+    static_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+    return send_from_directory(static_dir, "favicon.svg", mimetype="image/svg+xml")
+
+
+@app.errorhandler(404)
+def not_found(error: Any) -> Any:
+    return render_template("404.html"), 404
+
+
 if __name__ == "__main__":
     print("Starting Python Flask Server for Sports Celebrity Face Recognition")
     app.run(port=5000)
