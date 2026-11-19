@@ -1,14 +1,19 @@
 # Sports Person Classifier
 
-A machine learning web app that identifies sports celebrities from a photo, wavelet-based feature extraction, OpenCV face detection, and a Flask API.
+A machine learning web application that identifies sports celebrities from photos using OpenCV face detection, wavelet-based feature extraction, and a Flask API.
 
-## Overview
-
-A computer vision classifier that identifies sports celebrities. It uses OpenCV Haar Cascades and Wavelet Transforms to extract facial features, then classifies them with models like SVM and Random Forest behind a Flask API.
+> **Live Deployments:**
+> * **Interactive Web Application:** [sports-person-classifier-xi.vercel.app](https://sports-person-classifier-xi.vercel.app/)
 
 ---
 
-### Computer Vision Pipeline
+## Overview
+
+Sports Person Classifier is a computer vision application that recognizes athletic celebrities from uploaded portrait images. The system combines classical Haar Cascade detectors with 2D Wavelet Transformations (PyWavelets) to isolate high-frequency facial edge structures alongside raw pixel intensity distributions. An optimized Support Vector Machine (SVM) classifier analyzes the fused feature representation to predict celebrity identity through a lightweight Flask REST backend.
+
+---
+
+## Architecture Overview
 
 ```mermaid
 graph TD
@@ -42,43 +47,57 @@ graph TD
     class F,G,I,J,K logic;
 ```
 
-## Pipeline
-
-| Stage                    | What Happens                                                                                    |
-| ------------------------ | ----------------------------------------------------------------------------------------------- |
-| **Face & Eye Detection** | OpenCV Haar Cascades locate faces; images without two clearly visible eyes are discarded        |
-| **Feature Extraction**   | A wavelet transform captures the key structural features of each cropped face                   |
-| **Model Training**       | Classifiers (SVM, Logistic Regression, Random Forest) are trained and tuned with `GridSearchCV` |
-| **Prediction API**       | A Flask server loads the saved model and serves predictions over REST                           |
-| **Web UI**               | A browser-based interface for uploading a photo and viewing the predicted celebrity             |
+Images lacking two unobstructed, detected eyes are automatically discarded during preprocessing to prevent noisy crops from degrading classification accuracy.
 
 ---
 
-## Tech Stack
+## Features
 
-**Computer Vision** - OpenCV (Haar Cascade face & eye detection)
-**Machine Learning** - Scikit-Learn (SVM · Logistic Regression · Random Forest) · PyWavelets · NumPy
-**Backend** - Python · Flask
-**Frontend** - HTML · CSS · JavaScript
+| Feature | Description |
+| ------- | ----------- |
+| **Face & Eye Cascades** | Multi-stage OpenCV Haar Cascade detection isolating centered, high-confidence facial crops |
+| **Wavelet Feature Engineering** | 2D discrete wavelet transform (`db1`) extracting structural high-frequency frequency components |
+| **Composite Feature Stacking** | Vertically stacks scaled raw color channels with edge-enhanced wavelet representations |
+| **Hyperparameter Tuning** | Grid search cross-validation across SVM, Logistic Regression, and Random Forest estimators |
+| **Lightweight REST API** | Python Flask microservice serving low-latency predictions over JSON endpoints |
+| **Drag-and-Drop Web UI** | Clean browser interface for photo uploads and visual prediction verification |
 
 ---
 
-## Directory Structure
+## Technology Stack
+
+| Component | Technology |
+| --------- | ---------- |
+| Computer Vision | OpenCV (Haar Cascades) |
+| Feature Extraction | PyWavelets (`pywt`), NumPy |
+| Machine Learning | Scikit-Learn (SVM, LogisticRegression, GridSearchCV) |
+| Backend & Serving | Python 3.10+, Flask, Joblib |
+| Frontend | HTML5, CSS3, JavaScript |
+| Testing & Linting | pytest, ruff |
+
+---
+
+## Project Structure
 
 ```
 Sports-Person-Classifier/
-│
-├── model/                          # Notebook for cleaning, training, and exporting the classifier
-│   └── sports_celebrity_classification.ipynb
-│
-└── server/                         # Flask app: REST API + web UI
-    ├── artifacts/                  # Saved model + class dictionary used at inference time
-    ├── opencv/haarcascades/        # Haar Cascade files for face & eye detection
-    ├── static/                     # Frontend JS/CSS + sample images
-    ├── templates/index.html        # Upload UI
-    ├── util.py                     # Preprocessing + prediction logic
-    ├── wavelet.py                  # Wavelet transform implementation
-    └── server.py                   # Flask entry point
+├── model/                                  # Model exploration and training workflows
+│   ├── dataset/                            # Raw celebrity image corpora
+│   ├── cropped/                            # Cropped dual-eye facial images
+│   └── sports_celebrity_classification.ipynb# Preprocessing and model training notebook
+├── server/                                 # Flask REST backend and web interface
+│   ├── artifacts/                          # Serialized SVM pipeline and class mappings
+│   ├── opencv/haarcascades/                # Haar Cascade XML models for face & eye tracking
+│   ├── static/                             # Frontend styles, client JS, and assets
+│   ├── templates/index.html                # Image upload and prediction UI
+│   ├── util.py                             # Image decoding, wavelet extraction, and inference
+│   ├── wavelet.py                          # 2D Wavelet transformation module
+│   └── server.py                           # Flask service entrypoint
+├── tests/
+│   ├── conftest.py
+│   └── test_wavelet.py                     # Wavelet transformation unit tests
+├── requirements.txt                        # Python dependencies
+└── README.md
 ```
 
 ---
@@ -87,8 +106,8 @@ Sports-Person-Classifier/
 
 ### Prerequisites
 
-- Python 3.x
-- pip
+- Python 3.10+
+- pip package manager
 
 ### 1. Clone the repository
 
@@ -100,34 +119,55 @@ cd Sports-Person-Classifier
 ### 2. Install dependencies
 
 ```bash
-pip install opencv-python numpy scikit-learn pywavelets flask joblib
+pip install -r requirements.txt
 ```
 
-### 3. Train (or retrain) the model
-
-Open the notebook inside `model/` to walk through face cleaning, wavelet feature extraction, and classifier training. This step produces the saved model artifact used by the server.
-
-### 4. Start the Flask server
+### 3. Start the Flask server
 
 ```bash
 cd server
 python server.py
 ```
 
-The API loads the trained model and starts listening for prediction requests.
+The server loads serialized model artifacts and listens locally on `http://localhost:5000`.
 
-### 5. Open the UI
+### 4. Access the web interface
 
-Once the server is running, open `http://localhost:5000` in your browser and upload an image to get a prediction. The UI is served directly by Flask from `server/templates/index.html`.
+Open `http://localhost:5000` in your browser and upload an image to run classification.
 
 ---
+
+## Running the Tests
+
+Execute automated tests with pytest:
+
+```bash
+pytest tests/
+```
+
+Run static code analysis and linting:
+
+```bash
+ruff check .
+```
 
 ---
 
 ## Deployment
 
-- **Dashboard URL:** https://sports-person-classifier-xi.vercel.app/
+The application configuration includes a `vercel.json` specification for serverless deployment:
+
+Live production deployment: [sports-person-classifier-xi.vercel.app](https://sports-person-classifier-xi.vercel.app/)
 
 ---
 
+## Known Limitations
 
+- Inference requires unobstructed frontal or semi-frontal portrait angles; profiles or obscured eyes will be rejected by the eye cascade filter.
+- Classical wavelet and SVM pipelines are bounded by the specific celebrity classes present in the training distribution.
+
+---
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
