@@ -161,10 +161,10 @@ Live production deployment: [sports-person-classifier-xi.vercel.app](https://spo
 
 ---
 
-## Known Limitations
+## Operational Considerations & Limitations
 
-- Inference requires unobstructed frontal or semi-frontal portrait angles; profiles or obscured eyes will be rejected by the eye cascade filter.
-- Classical wavelet and SVM pipelines are bounded by the specific celebrity classes present in the training distribution.
+- **Facial Alignment Constraints**: Image classification requires unobstructed frontal or semi-frontal portraits to ensure eye cascade detection and wavelet decomposition accuracy.
+- **Classification Class Boundaries**: The supervised SVM model is trained on specific celebrity athlete classes; out-of-distribution faces are rejected by confidence score thresholds.
 
 ---
 
