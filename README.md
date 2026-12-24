@@ -7,6 +7,12 @@ A machine learning web application that identifies sports celebrities from photo
 
 ---
 
+## Verified scope and validation
+
+- **Functional / data scope:** The shipped [class dictionary](server/artifacts/class_dictionary.json) contains **5 athlete classes**. Haar face/eye detection and wavelet features are used by the prediction pipeline.
+- **Automated validation:** 3 pytest tests passed ([GitHub Actions run, 2026-12-18](https://github.com/Shashank17singh/Sports-Person-Classifier/actions/runs/50376174338), commit `33f3e75`). No measured statement or branch coverage percentage was verified.
+- **Measurement limits:** The original image corpus is not checked in; its size and a held-out classifier accuracy could not be verified from the repository. The tests validate feature processing, not recognition accuracy.
+
 ## Overview
 
 Sports Person Classifier is a computer vision application that recognizes athletic celebrities from uploaded portrait images. The system combines classical Haar Cascade detectors with 2D Wavelet Transformations (PyWavelets) to isolate high-frequency facial edge structures alongside raw pixel intensity distributions. An optimized Support Vector Machine (SVM) classifier analyzes the fused feature representation to predict celebrity identity through a lightweight Flask REST backend.
@@ -59,7 +65,7 @@ Images lacking two unobstructed, detected eyes are automatically discarded durin
 | **Wavelet Feature Engineering** | 2D discrete wavelet transform (`db1`) extracting structural high-frequency frequency components |
 | **Composite Feature Stacking** | Vertically stacks scaled raw color channels with edge-enhanced wavelet representations |
 | **Hyperparameter Tuning** | Grid search cross-validation across SVM, Logistic Regression, and Random Forest estimators |
-| **Lightweight REST API** | Python Flask microservice serving low-latency predictions over JSON endpoints |
+| **Lightweight REST API** | Python Flask microservice serving predictions over JSON endpoints |
 | **Drag-and-Drop Web UI** | Clean browser interface for photo uploads and visual prediction verification |
 
 ---
